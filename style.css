@@ -1,0 +1,1444 @@
+
+:root {
+    --background: #f4f7fa;
+    --container: #ffffff;
+    --primary: #14b8a6;
+    --primary-hover: #0f9488;
+    --text: #14243a;
+    --secondary-text: #64748b;
+    --border: #e2e8f0;
+    --completed: #94a3b8;
+    --danger-bg: #fff1f2;
+    --danger-text: #e11d48;
+    --input-bg: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 60px 20px;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 850px;
+    background: var(--container);
+    padding: 32px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 30px rgba(20, 36, 58, 0.08);
+}
+
+.app-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.app-header h1 {
+    color: var(--text);
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.app-header p {
+    color: var(--secondary-text);
+    font-size: 14px;
+}
+
+#todo-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+}
+
+#todo-input {
+    flex: 2;
+    min-width: 220px;
+    padding: 15px 16px;
+    font-size: 15px;
+    min-height: 48px;
+}
+
+#todo-priority {
+    min-width: 150px;
+    min-height: 48px;
+    padding: 12px;
+}
+
+.date-input-wrapper {
+    flex: 1.3;
+    min-width: 190px;
+    min-height: 48px;
+    padding: 0 14px;
+}
+
+#todo-date {
+    min-height: 46px;
+    font-size: 14px;
+}
+
+#add-button {
+    min-height: 48px;
+    padding: 12px 20px;
+}
+
+#todo-input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--input-bg);
+    color: var(--text);
+    font-size: 15px;
+}
+
+#todo-input:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+button {
+    cursor: pointer;
+    font: inherit;
+    border: none;
+    border-radius: 8px;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+#add-button {
+    padding: 13px 20px;
+    background: var(--primary);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+#add-button:hover {
+    background: var(--primary-hover);
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 9px 16px;
+    background: #f1f5f9;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.filter-btn:hover {
+    background: #e2e8f0;
+}
+
+.filter-btn.active {
+    background: var(--text);
+    color: #ffffff;
+    border-color: var(--text);
+}
+
+#todo-list {
+    list-style: none;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 12px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.todo-item input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--primary);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.todo-text {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: var(--text);
+}
+
+.todo-item.completed .todo-text {
+    text-decoration: line-through;
+    color: var(--completed);
+}
+
+.edit-btn,
+.delete-btn {
+    padding: 7px 11px;
+    font-size: 13px;
+}
+
+.edit-btn {
+    background: #e0f2f1;
+    color: #0f766e;
+}
+
+.edit-btn:hover {
+    background: #ccfbf1;
+}
+
+.delete-btn {
+    background: var(--danger-bg);
+    color: var(--danger-text);
+}
+
+.delete-btn:hover {
+    background: #ffe4e6;
+}
+
+#empty-message {
+    text-align: center;
+    color: var(--secondary-text);
+    padding: 25px 10px;
+}
+
+.app-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+}
+
+#task-count {
+    color: var(--secondary-text);
+    font-size: 14px;
+}
+
+#clear-completed {
+    padding: 9px 13px;
+    background: var(--text);
+    color: #ffffff;
+    font-size: 13px;
+}
+
+#clear-completed:hover {
+    background: #263d5b;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 25px 12px;
+    }
+
+    .app-container {
+        padding: 22px 16px;
+    }
+
+    .app-header h1 {
+        font-size: 25px;
+    }
+
+    #todo-form {
+        flex-direction: column;
+    }
+
+    #add-button {
+        width: 100%;
+    }
+
+    .todo-item {
+        flex-wrap: wrap;
+    }
+}
+/* Icon Styling */
+
+.app-header h1,
+#add-button,
+.edit-btn,
+.delete-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.app-header h1 svg {
+    width: 28px;
+    height: 28px;
+    color: var(--primary);
+    vertical-align: middle;
+}
+
+button svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+/* Priority Dropdown - Ocean Breeze Theme */
+
+#todo-priority {
+    padding: 13px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--input-bg);
+    color: var(--text);
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    min-width: 145px;
+}
+
+#todo-priority:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    border-color: var(--primary);
+}
+
+#todo-priority option {
+    background: #FFFFFF;
+    color: #17324D;
+}
+
+/* Mobile Responsive Priority Dropdown */
+
+@media (max-width: 480px) {
+    #todo-priority {
+        width: 100%;
+    }
+}
+/* Priority badges */
+.priority-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.priority-low {
+    background-color: #DCFCE7;
+    color: #166534;
+}
+
+.priority-medium {
+    background-color: #FEF3C7;
+    color: #92400E;
+}
+
+.priority-high {
+    background-color: #FFE4E6;
+    color: #BE123C;
+}
+
+
+/* Modern Delete Confirmation Modal */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(23, 50, 77, 0.55);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 9999;
+}
+
+.modal-overlay[hidden] {
+    display: none !important;
+}
+
+.modal-box {
+    background: #FFFFFF;
+    width: 100%;
+    max-width: 370px;
+    padding: 32px 28px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(23, 50, 77, 0.18);
+    animation: modalAppear 0.25s ease-out;
+}
+
+.modal-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 18px;
+    background: #FFF1F2;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-icon svg {
+    width: 28px;
+    height: 28px;
+    color: #E11D48;
+}
+
+.modal-box h2 {
+    color: #17324D;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.modal-box p {
+    color: #64748B;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 26px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.modal-actions button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+#cancel-delete {
+    background: #E6F7F4;
+    color: #147D70;
+}
+
+#cancel-delete:hover {
+    background: #C9EEE7;
+}
+
+#confirm-delete {
+    background: #E11D48;
+    color: #FFFFFF;
+}
+
+#confirm-delete:hover {
+    background: #BE123C;
+}
+
+.modal-actions button:hover {
+    transform: translateY(-2px);
+}
+
+.modal-actions button:focus-visible {
+    outline: 3px solid #20BFA9;
+    outline-offset: 3px;
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+/* Smooth Edit Popup Animation */
+
+.edit-modal-box {
+    animation: modalAppear 0.25s ease-out;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .edit-modal-box {
+        animation: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modal-box {
+        animation: none;
+    }
+
+    .modal-actions button {
+        transition: none;
+    }
+}
+
+/* Colourful Ocean Breeze Calendar */
+.date-input-wrapper {
+    display: flex;
+    align-items: center;
+    flex: 1.3;
+    min-width: 190px;
+    min-height: 48px;
+    padding: 0 14px;
+    background: #E6F7F4;
+    border: 2px solid #20BFA9;
+    border-radius: 12px;
+    transition: 0.2s ease;
+}
+
+.date-input-wrapper:hover {
+    background: #D5F3ED;
+    border-color: #159C8B;
+}
+
+.date-input-wrapper:focus-within {
+    border-color: #159C8B;
+    box-shadow: 0 0 0 4px rgba(32, 191, 169, 0.15);
+}
+
+#todo-date {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 10px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #17324D;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#todo-date::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 1;
+    filter: invert(48%) sepia(65%) saturate(550%)
+            hue-rotate(120deg) brightness(90%);
+}
+
+/* Improved spacing between sections */
+
+#todo-form {
+    margin-bottom: 24px;
+}
+
+.filter-buttons {
+    margin-bottom: 24px;
+    gap: 12px;
+}
+
+#todo-list {
+    margin-top: 10px;
+}
+
+#todo-list li {
+    margin-bottom: 12px;
+    padding: 16px;
+}
+
+.todo-footer {
+    margin-top: 24px;
+    padding-top: 12px;
+}
+
+/* Lavender + Pastel Pink Calendar */
+
+.date-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1.3;
+    min-width: 190px;
+    padding: 0 12px;
+    background: #f5efff;
+    border: 2px solid #c9b5ed;
+    border-radius: 12px;
+}
+
+#todo-date {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #49336b;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#calendar-toggle {
+    background: #eadfff;
+    color: #7652a8;
+    padding: 9px;
+}
+
+#calendar-toggle:hover {
+    background: #dfcffb;
+}
+
+/* Calendar popup */
+
+.calendar-popup {
+    width: 100%;
+    max-width: 320px;
+    padding: 18px;
+    margin-top: 8px;
+    background: #fffaff;
+    border: 1px solid #e3d4f5;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(91, 62, 130, 0.15);
+}
+
+.calendar-popup[hidden] {
+    display: none !important;
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.calendar-header h3 {
+    color: #68458e;
+    font-size: 17px;
+}
+
+.calendar-header button {
+    padding: 7px 11px;
+    background: #f0e7ff;
+    color: #7652a8;
+}
+
+.calendar-weekdays,
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    text-align: center;
+}
+
+.calendar-weekdays {
+    margin-bottom: 10px;
+    color: #967cae;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.calendar-day {
+    padding: 9px 0;
+    background: transparent;
+    color: #493b5c;
+    border-radius: 9px;
+}
+
+.calendar-day:hover {
+    background: #fce2ef;
+}
+
+/* Today's date - Pastel Pink */
+.calendar-day.today {
+    background: #FCE4EC;
+    color: #AD1457;
+    border: 1px solid #EFB6D0;
+    font-weight: bold;
+}
+
+/* Selected date - Lavender */
+.calendar-day.selected {
+    background: #A985D5;
+    color: #FFFFFF;
+    border: 1px solid #8E68BD;
+    font-weight: bold;
+}
+
+/* Smooth hover effect */
+.calendar-day {
+    transition: all 0.2s ease;
+}
+
+.calendar-day:hover {
+    background: #EADFFF;
+    color: #68458E;
+    transform: scale(1.08);
+}
+
+.calendar-empty {
+    min-height: 34px;
+}
+
+#calendar-today {
+    display: block;
+    margin: 15px auto 0;
+    padding: 9px 20px;
+    background: #f8ddea;
+    color: #9b4775;
+    font-weight: bold;
+}
+
+#calendar-today:hover {
+    background: #f2c9df;
+}
+
+/* Due date on task */
+
+.task-due-date {
+    display: inline-block;
+    padding: 5px 9px;
+    background: #f5eaff;
+    color: #7652a8;
+    border-radius: 8px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+    .calendar-popup {
+        max-width: 100%;
+    }
+}
+
+/* Task name and due date layout */
+
+.task-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.task-info .todo-text {
+    flex: none;
+}
+
+.task-due-date {
+    font-size: 12px;
+    font-weight: 600;
+    color: #7652a8;
+}
+.task-due-date.overdue {
+    display: inline-block;
+    width: fit-content;
+    padding: 5px 9px;
+    background: #FCE4EC;
+    color: #C62828;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+#clear-date {
+    display: block;
+    margin: 10px auto 0;
+    padding: 8px 18px;
+    background: #FCE4EC;
+    color: #AD1457;
+    font-weight: 600;
+}
+
+#clear-date:hover {
+    background: #F5D0E0;
+}
+
+/* Lavender Edit Task Popup */
+
+.edit-modal-box {
+    background: #fffaff;
+    border: 1px solid #e3d4f5;
+    padding: 36px 32px;
+    border-radius: 20px;
+    max-width: 420px;
+}
+
+.edit-modal-box h2 {
+    color: #68458e;
+}
+
+.edit-modal-box label {
+    display: block;
+    text-align: left;
+    margin: 14px 0 7px;
+    color: #68458e;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#edit-task-input,
+#edit-task-priority {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d8c7ed;
+    border-radius: 9px;
+    background: #f8f3ff;
+    color: #49336b;
+    font: inherit;
+}
+
+#edit-task-input:focus,
+#edit-task-priority:focus {
+    outline: 2px solid #a985d5;
+    outline-offset: 2px;
+}
+
+#cancel-edit {
+    background: #fce4ec;
+    color: #ad1457;
+}
+
+#cancel-edit:hover {
+    background: #f5d0e0;
+}
+
+#save-edit {
+    background: #a985d5;
+    color: #ffffff;
+}
+
+#save-edit:hover {
+    background: #8e68bd;
+}
+
+.edit-modal-box h2 {
+    margin-bottom: 12px;
+}
+
+.edit-modal-box p {
+    margin-bottom: 24px;
+}
+
+.edit-modal-box label {
+    margin-top: 20px;
+    margin-bottom: 9px;
+}
+
+#edit-task-input,
+#edit-task-priority {
+    min-height: 46px;
+}
+
+.edit-modal-box .modal-actions {
+    margin-top: 28px;
+    gap: 14px;
+}
+/* Edit Task Due Date Field */
+
+#edit-task-date {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px;
+    border: 1px solid #d8c7ed;
+    border-radius: 9px;
+    background: #f8f3ff;
+    color: #49336b;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#edit-task-date:focus {
+    outline: 2px solid #a985d5;
+    outline-offset: 2px;
+} 
+
+/* Improved Mobile Responsiveness */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 20px 12px;
+    }
+
+    .app-container {
+    width: 100%;
+    max-width: 100%;
+    padding: 26px 20px;
+    border-radius: 14px;
+    }
+    .app-header h1 {
+        font-size: 28px;
+    }
+
+    .app-header p {
+        font-size: 15px;
+    }
+
+    #todo-input,
+    #todo-priority,
+    #todo-date {
+        font-size: 16px;
+        min-height: 50px;
+    }
+
+    .todo-text {
+        font-size: 15px;
+    }
+    #todo-form {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    #todo-input,
+    #todo-priority,
+    .date-input-wrapper,
+    #add-button {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .todo-item {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .task-info {
+        flex: 1 1 70%;
+    }
+
+    .priority-badge {
+        margin-left: 27px;
+    }
+
+    .edit-btn,
+    .delete-btn {
+        flex: 1;
+    }
+
+    .app-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #clear-completed {
+        width: 100%;
+    }
+
+}
+/* Balanced desktop task input layout */
+@media (min-width: 601px) {
+    #todo-form {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    #todo-input {
+        flex: 2;
+        min-width: 0;
+    }
+
+    #todo-priority {
+        flex: 1;
+        min-width: 110px;
+    }
+
+    .date-input-wrapper {
+        flex: 1.2;
+        min-width: 0;
+    }
+
+    #add-button {
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+}
+
+/* Task Summary Cards */
+.task-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin: 25px 0;
+}
+
+.summary-card {
+    background: #f0fdfa;
+    border: 1px solid #ccfbf1;
+    border-radius: 14px;
+    padding: 18px 12px;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.summary-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 14px rgba(20, 184, 166, 0.12);
+}
+
+.summary-icon {
+    display: block;
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.summary-card h3 {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.summary-card p {
+    color: #0f9488;
+    font-size: 25px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Individual card accents */
+.completed-card {
+    background: #ecfdf5;
+    border-color: #bbf7d0;
+}
+
+.pending-card {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+}
+
+.overdue-card {
+    background: #fff1f2;
+    border-color: #fecdd3;
+}
+
+.overdue-card p {
+    color: #e11d48;
+}
+
+/* Responsive Summary Cards */
+@media (max-width: 600px) {
+    .task-summary {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .summary-card {
+        padding: 15px 10px;
+    }
+}
+
+
+/* Task Completion Progress */
+.progress-section {
+    margin: 25px 0;
+    padding: 18px 20px;
+    background: #f0fdfa;
+    border: 1px solid #ccfbf1;
+    border-radius: 14px;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.progress-heading h3 {
+    font-size: 15px;
+    color: #14243a;
+    margin: 0;
+}
+
+#progress-percentage {
+    font-size: 17px;
+    font-weight: 700;
+    color: #0f9488;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    background: #dcefeb;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #14b8a6, #0f9488);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+#progress-text {
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: #64748b;
+}
+
+
+/* Task Category Dropdown */
+#todo-category {
+    flex: 1.1;
+    min-width: 120px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--input-bg);
+    color: var(--text);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Category Dropdown in Edit Modal */
+#edit-task-category {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px;
+    border: 1px solid #d8c7ed;
+    border-radius: 9px;
+    background: #f8f3ff;
+    color: #49336b;
+    font: inherit;
+    cursor: pointer;
+}
+
+#edit-task-category:focus {
+    outline: 2px solid #a985d5;
+    outline-offset: 2px;
+}
+
+/* Mobile Category Layout */
+@media (max-width: 600px) {
+    #todo-category {
+        width: 100%;
+        min-width: 0;
+        min-height: 50px;
+    }
+}
+
+
+/* Task Category Badges */
+.category-badge {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.category-study {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.category-work {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+.category-personal {
+    background: #fce7f3;
+    color: #be185d;
+}
+
+.category-other {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+
+/* Upcoming Tasks Section */
+.upcoming-section {
+    margin: 25px 0;
+    padding: 20px;
+    background: #f0fdfa;
+    border: 1px solid #ccfbf1;
+    border-radius: 14px;
+}
+
+.upcoming-section h2 {
+    margin: 0 0 16px;
+    color: #14243a;
+    font-size: 17px;
+}
+
+.upcoming-task {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #ccfbf1;
+}
+
+.upcoming-task:last-child {
+    border-bottom: none;
+}
+
+.upcoming-task-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.upcoming-task-name {
+    color: #14243a;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.upcoming-task-date {
+    color: #0f9488;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.upcoming-empty {
+    color: #64748b;
+    font-size: 13px;
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .upcoming-section {
+        padding: 16px;
+    }
+
+    .upcoming-task {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+    }
+}
+
+/* Daily Motivational Quote */
+.quote-section {
+    margin: 0 0 24px;
+    padding: 20px 24px;
+    text-align: center;
+    background: #f0fdfa;
+    border: 1px solid #ccfbf1;
+    border-radius: 14px;
+}
+
+.quote-icon {
+    display: block;
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.quote-section h2 {
+    margin: 0 0 10px;
+    color: #0f9488;
+    font-size: 16px;
+}
+
+#daily-quote {
+    max-width: 650px;
+    margin: 0 auto 8px;
+    color: #14243a;
+    font-size: 15px;
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+#quote-author {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .quote-section {
+        padding: 18px 14px;
+    }
+
+    #daily-quote {
+        font-size: 14px;
+    }
+}
+
+/* Task Notes */
+#todo-notes,
+#edit-task-notes {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--input-bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    resize: vertical;
+    min-height: 65px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#todo-notes:focus,
+#edit-task-notes:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.12);
+}
+
+#todo-notes::placeholder,
+#edit-task-notes::placeholder {
+    color: var(--secondary-text);
+}
+
+#edit-task-notes {
+    margin-bottom: 15px;
+}
+
+/* Display Task Notes */
+.task-notes-display {
+    display: block;
+    margin-top: 6px;
+    color: var(--secondary-text);
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* Completion Celebration */
+.celebration-message {
+    position: relative;
+    margin: 22px 0;
+    padding: 25px 18px;
+    text-align: center;
+    background: #f0fdfa;
+    border: 1px solid #99f6e4;
+    border-radius: 16px;
+    animation: celebrationAppear 0.5s ease;
+}
+
+.celebration-icon {
+    display: block;
+    font-size: 38px;
+    margin-bottom: 10px;
+    animation: celebrationBounce 1s ease infinite;
+}
+
+.celebration-message h2 {
+    margin: 0 0 8px;
+    color: #0f9488;
+    font-size: 20px;
+}
+
+.celebration-message p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+@keyframes celebrationAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes celebrationBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .celebration-message,
+    .celebration-icon {
+        animation: none;
+    }
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.brand img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.brand h1 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+
+/* Taskly Brand Logo */
+
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.brand-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    background: #e0fdfa;
+    box-shadow: 0 4px 12px rgba(20, 184, 166, 0.15);
+}
+
+.brand-icon svg {
+    width: 44px;
+    height: 44px;
+}
+
+.brand-name {
+    margin: 0;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -1.2px;
+    color: #14243a;
+}
+
+.brand-name span {
+    color: #14b8a6;
+}
+
+.app-header > p {
+    margin-top: 8px;
+}

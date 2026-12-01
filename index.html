@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="A modern To-Do List application to organize daily tasks.">
+
+    <title>My To-Do List</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <main class="app-container">
+
+        <!-- Header -->
+        
+<header class="app-header">
+    <div class="brand">
+        <div class="brand-icon">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect x="5" y="5" width="38" height="38" rx="12"
+                      fill="url(#tasklyGradient)" />
+
+                <path d="M14 17 L18 21 L25 13"
+                      fill="none" stroke="white"
+                      stroke-width="3.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round" />
+
+                <path d="M14 29 L18 33 L25 25"
+                      fill="none" stroke="white"
+                      stroke-width="3.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round" />
+
+                <path d="M29 18 H35 M29 30 H35"
+                      stroke="white"
+                      stroke-width="3"
+                      stroke-linecap="round" />
+
+                <defs>
+                    <linearGradient id="tasklyGradient"
+                        x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#14b8a6"/>
+                        <stop offset="100%" stop-color="#2563eb"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+
+        <h1 class="brand-name">Taskly<span>.</span></h1>
+    </div>
+
+    <p>Your day, organised beautifully.</p>
+</header>
+
+
+        <!-- Daily Motivational Quote -->
+        <section class="quote-section" aria-label="Daily motivation">
+            <span class="quote-icon">✨</span>
+            <h2>A Little Motivation</h2>
+            <p id="daily-quote"></p>
+            <span id="quote-author"></span>
+        </section>
+
+        <!-- Todo Section -->
+        <section class="todo-section">
+
+            <!-- Add Task Form -->
+            <form id="todo-form">
+
+                <input
+                    type="text"
+                    id="todo-input"
+                    placeholder="Enter a new task..."
+                    aria-label="New task"
+                    maxlength="150"
+                    required
+                >
+
+                <!-- Priority Selection -->
+                <select id="todo-priority" aria-label="Select task priority">
+
+                    <option value="low">Low Priority</option>
+
+                    <option value="medium" selected>
+                        Medium Priority
+                    </option>
+
+                    <option value="high">High Priority</option>
+
+                </select>
+
+
+                <!-- Task Category -->
+                <select id="todo-category" aria-label="Select task category">
+                    <option value="study">📚 Study</option>
+                    <option value="work">💼 Work</option>
+                    <option value="personal">🌸 Personal</option>
+                    <option value="other">📌 Other</option>
+                </select>
+
+                <div class="date-input-wrapper">
+
+                    <input
+                        type="text"
+                        id="todo-date"
+                        placeholder="Select due date"
+                        aria-label="Select task due date"
+                        readonly
+                    >
+
+                    <button
+                        type="button"
+                        id="calendar-toggle"
+                        aria-label="Open calendar"
+                    >
+                        <i data-lucide="calendar-days"></i>
+                    </button>
+
+                </div>
+
+                <!-- Task Notes -->
+                <textarea
+                    id="todo-notes"
+                    placeholder="Add optional task notes..."
+                    aria-label="Task notes"
+                    maxlength="500"
+                    rows="2"
+                ></textarea>
+
+                <!-- Custom Calendar Popup -->
+                <div class="calendar-popup" id="calendar-popup" hidden>
+
+                    <div class="calendar-header">
+
+                        <button type="button" id="prev-month" aria-label="Previous month">
+                            ❮
+                        </button>
+
+                        <h3 id="calendar-month-year"></h3>
+
+                        <button type="button" id="next-month" aria-label="Next month">
+                            ❯
+                        </button>
+
+                    </div>
+
+                    <div class="calendar-weekdays">
+                        <span>Sun</span>
+                        <span>Mon</span>
+                        <span>Tue</span>
+                        <span>Wed</span>
+                        <span>Thu</span>
+                        <span>Fri</span>
+                        <span>Sat</span>
+                    </div>
+
+                    <div class="calendar-days" id="calendar-days"></div>
+
+                    <button type="button" id="calendar-today">
+                        Today
+                    </button>
+
+                    <button type="button" id="clear-date">
+                        Clear Date
+                    </button>
+                </div>
+
+                <button type="submit" id="add-button">
+                    <i data-lucide="plus"></i>
+                    Add Task
+                </button>
+
+
+            </form>
+
+            <div id="celebration-message" class="celebration-message" hidden>
+                <span class="celebration-icon">🎉</span>
+                <h2>All Tasks Completed!</h2>
+                <p>Amazing work! You've completed everything on your list.</p>
+            </div>
+
+            <!-- Task Summary Cards -->
+            <div class="task-summary">
+
+                <div class="summary-card total-card">
+                    <span class="summary-icon">📋</span>
+                    <h3>Total Tasks</h3>
+                    <p id="total-tasks">0</p>
+                </div>
+
+                <div class="summary-card completed-card">
+                    <span class="summary-icon">✓</span>
+                    <h3>Completed</h3>
+                    <p id="completed-tasks">0</p>
+                </div>
+
+                <div class="summary-card pending-card">
+                    <span class="summary-icon">⏳</span>
+                    <h3>Pending</h3>
+                    <p id="pending-tasks">0</p>
+                </div>
+
+                <div class="summary-card overdue-card">
+                    <span class="summary-icon">⚠</span>
+                    <h3>Overdue</h3>
+                    <p id="overdue-tasks">0</p>
+                </div>
+
+            </div>
+
+
+<!-- Task Completion Progress -->
+<div class="progress-section">
+
+    <div class="progress-heading">
+        <h3>Your Progress</h3>
+        <span id="progress-percentage">0%</span>
+    </div>
+
+    <div
+        class="progress-bar"
+        role="progressbar"
+        aria-label="Task completion progress"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+        id="progress-bar"
+    >
+        <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <p id="progress-text">0 of 0 tasks completed</p>
+
+</div>
+
+
+            <!-- Upcoming Tasks -->
+            <section class="upcoming-section">
+                <h2>📅 Upcoming Tasks</h2>
+
+                <div id="upcoming-list">
+                    <p class="upcoming-empty">
+                        No upcoming tasks. You're all caught up!
+                    </p>
+                </div>
+            </section>
+
+            <!-- Task Filters -->
+            <div class="filter-buttons" aria-label="Filter tasks">
+
+                <button class="filter-btn active" data-filter="all">
+                    All
+                </button>
+
+                <button class="filter-btn" data-filter="active">
+                    Active
+                </button>
+
+                <button class="filter-btn" data-filter="completed">
+                    Completed
+                </button>
+
+            </div>
+
+            <!-- Task List -->
+            <ul id="todo-list" aria-label="Task list"></ul>
+
+            <!-- Empty Message -->
+            <p id="empty-message">
+                ✨ No tasks yet. Add your first task!
+            </p>
+
+            <!-- Footer -->
+            <footer class="todo-footer">
+
+                <p id="task-count">0 tasks remaining</p>
+
+                <button type="button" id="clear-completed">
+                    Clear Completed
+                </button>
+
+            </footer>
+
+        </section>
+
+    </main>
+
+
+<!-- Edit Task Modal -->
+<div class="modal-overlay" id="edit-modal" hidden>
+    <div class="modal-box edit-modal-box">
+
+        <h2>Edit Your Task</h2>
+        <p>Update your task details below.</p>
+
+        <label for="edit-task-input">Task Name</label>
+        <input
+            type="text"
+            id="edit-task-input"
+            maxlength="150"
+            placeholder="Enter task name"
+        >
+        <label for="edit-task-notes">Task Notes</label>
+        <textarea
+            id="edit-task-notes"
+            placeholder="Add or edit task notes..."
+            maxlength="500"
+            rows="3"
+        ></textarea>
+
+        <label for="edit-task-priority">Priority</label>
+        <select id="edit-task-priority">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+        </select>
+
+
+        <label for="edit-task-category">Category</label>
+        <select id="edit-task-category">
+            <option value="study">📚 Study</option>
+            <option value="work">💼 Work</option>
+            <option value="personal">🌸 Personal</option>
+            <option value="other">📌 Other</option>
+        </select>
+
+
+        <label for="edit-task-date">Due Date</label>
+        <input
+            type="date"
+            id="edit-task-date"
+        >
+
+        <div class="modal-actions">
+            <button type="button" id="cancel-edit">
+                Cancel
+            </button>
+            <button type="button" id="save-edit">
+                Save Changes
+            </button>
+        </div>
+
+    </div>
+</div>
+
+  
+<!-- Delete Confirmation Modal -->
+<div class="modal-overlay" id="delete-modal" hidden>
+
+    <div class="modal-box"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="modal-title"
+         aria-describedby="modal-description">
+
+        <div class="modal-icon">
+            <i data-lucide="trash-2"></i>
+        </div>
+
+        <h2 id="modal-title">Delete this task?</h2>
+
+        <p id="modal-description">
+            Are you sure you want to delete this task?
+            This action cannot be undone.
+        </p>
+
+        <div class="modal-actions">
+
+            <button type="button" id="cancel-delete">
+                Cancel
+            </button>
+
+            <button type="button" id="confirm-delete">
+                Delete
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+  
